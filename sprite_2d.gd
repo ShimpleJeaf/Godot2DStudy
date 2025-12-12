@@ -17,4 +17,32 @@ func _init():
 
 # 更新，delta是间隔时间，单位s
 func _process(delta: float):
+	## 转向，Input为全局输入对象
+	#var direction = 0
+	#if Input.is_action_pressed("ui_left"):
+		#direction = -1
+	#if Input.is_action_pressed("ui_right"):
+		#direction = 1
+	#rotation += angular_speed * direction * delta
+	#
+	## 前进
+	#var velocity = Vector2.ZERO
+	#if Input.is_action_pressed("ui_up"):
+		#position += Vector2.UP.rotated(rotation) * speed * delta
+		
 	rotation += angular_speed * delta
+	var velocity = Vector2.UP.rotated(rotation) * speed
+	position += velocity * delta
+
+# 按钮按下信号的处理
+# 该槽函数是在button的->节点->信号中连接并自动添加的
+func _on_button_pressed() -> void:
+	set_process(not is_processing())
+	
+func _on_timer_timeout():
+	visible = not visible
+
+# 实例化后会调用
+func _ready() -> void:
+	var timer = get_node("Timer")
+	timer.timeout.connect(_on_timer_timeout) # 手动连接接信号
