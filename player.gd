@@ -46,12 +46,12 @@ func _process(delta: float) -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
-	print("player body entered")
-	print("player pos: ", global_position)
-	print("player colli position: ", $CollisionShape2D.global_position)
-	
-	print("body pos: ", body.global_position)
-	print("body coll pos: ", body.get_node("CollisionShape2D").global_position)
+	#print("player body entered")
+	#print("player pos: ", global_position)
+	#print("player colli position: ", $CollisionShape2D.global_position)
+	#
+	#print("body pos: ", body.global_position)
+	#print("body coll pos: ", body.get_node("CollisionShape2D").global_position)
 	
 	hide()
 	hit.emit()

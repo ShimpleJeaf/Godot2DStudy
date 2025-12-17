@@ -5,9 +5,7 @@ var score
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	print("new game")
-	new_game()
-
+	pass
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -26,6 +24,9 @@ func new_game():
 	
 	$HUD.update_score(score)
 	$HUD.show_message("Get Ready")
+	
+	# 调用mobs组所有mob的queue_free删除函数
+	get_tree().call_group("mobs", "queue_free")
 
 
 func _on_mob_timer_timeout() -> void:
@@ -59,3 +60,7 @@ func _on_score_timer_timeout() -> void:
 func _on_start_timer_timeout() -> void:
 	$MobTimer.start()
 	$ScoreTimer.start()
+
+
+func _on_hud_start_game() -> void:
+	new_game()
