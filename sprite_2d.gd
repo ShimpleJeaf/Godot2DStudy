@@ -7,6 +7,9 @@ extends Sprite2D
 
 # F6运行
 
+# 自定义信号
+signal health_changed(old_value, new_value)
+
 # 移动速度和旋转角度
 var speed = 400
 var angular_speed = PI
@@ -45,4 +48,4 @@ func _on_timer_timeout():
 # 实例化后会调用
 func _ready() -> void:
 	var timer = get_node("Timer")
-	timer.timeout.connect(_on_timer_timeout) # 手动连接接信号
+	timer.timeout.connect(_on_timer_timeout) # 手动连接信号
